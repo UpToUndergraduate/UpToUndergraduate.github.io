@@ -232,6 +232,9 @@ a{color:var(--cy);text-decoration:none}
 .content ul,.content ol{margin:13px 0;padding-left:28px}
 .content li{margin:5px 0}
 .content li::marker{color:var(--cy);font-family:var(--mono)}
+/* 题干之下紧接的选项段落整体缩进，避免 A/B/C/D 与题干左端齐平 */
+.content li>p:nth-of-type(n+2){margin-left:1.7em}
+.content li>p:has(>img){margin-left:0}
 .content strong{color:var(--txt);font-weight:700}
 /* 拓展标注：黄色荧光笔=重点关键词；红色下划线=真题考点 */
 .content mark{background:rgba(255,214,64,.22);color:#ffe27a;padding:0 3px;border-radius:3px}
