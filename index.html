@@ -301,7 +301,7 @@ html[data-theme="light"] .content u.hot{color:#d32f2f;text-decoration-color:rgba
 .md-box mjx-container[display="true"]{margin:12px 0!important}
 .content img{display:block;margin:16px auto;max-width:78%;height:auto}
 .content p:has(> img){text-align:center}
-.content p:has(> em:only-child){text-align:center;color:var(--faint);font-size:12px}
+.content p.cap{text-align:center;color:var(--faint);font-size:12px}
 
 /* 链接：下划线从左展开 */
 .content a{background-image:linear-gradient(var(--cy),var(--cy));background-repeat:no-repeat;background-position:left bottom;background-size:0% 1px;padding-bottom:1px;transition:background-size .25s ease,color .2s ease}
@@ -687,6 +687,13 @@ function decorateContent(){
       box = null;
     } else if(box){
       box.appendChild(node);
+    }
+  });
+  // 题注：整段只有一段斜体时才算图注，避免正文里的单个书名/刊名斜体被当成图注
+  root.querySelectorAll('p').forEach(function(p){
+    const kids = Array.prototype.slice.call(p.children);
+    if(kids.length === 1 && kids[0].tagName === 'EM' && p.textContent.trim() === kids[0].textContent.trim()){
+      p.classList.add('cap');
     }
   });
 }
